@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Chezhian Shop</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family:
+					"Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+					Arial, sans-serif;
+			}
+
+			nav {
+				display: flex;
+				justify-content: space-around;
+				align-items: center;
+				color: rgb(142, 89, 8);
+				-webkit-text-stroke: 0.5px black;
+				background-color: rgb(233, 174, 80);
+				padding: 10px 20px;
+			}
+
+			nav a {
+				cursor: pointer;
+				margin-right: 20px;
+				font-size: 20px;
+				color: white;
+				-webkit-text-stroke: 0px black;
+				text-decoration: none;
+			}
+
+			nav a:hover {
+				text-decoration: underline;
+			}
+
+			.main {
+				margin: auto;
+				display: flex;
+				width: 100%;
+				background-color: rgb(238, 238, 239);
+				min-height: calc(100vh - 60px);
+				justify-content: center;
+				align-items: center;
+				padding: 20px;
+				justify-content: space-around;
+				gap: 10px;
+			}
+
+			.chatbot {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				justify-content: space-between;
+				align-items: center;
+				text-align: center;
+				padding: 30px 10px 30px 10px;
+				width: 55%;
+				min-width: 400px;
+				background-color: white;
+				border-radius: 12px;
+				box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
+			}
+
+			.chatbot input {
+				border-radius: 0px 15px 15px 0px;
+				border: 0.5px solid black;
+				background-color: rgb(243, 238, 238);
+				width: 440px;
+				height: 36px;
+				padding: 5px 10px;
+				font-size: 14px;
+				outline: none;
+			}
+
+			.chatbot label {
+				background-color: rgb(233, 174, 80);
+				border-radius: 15px 0px 0px 15px;
+				padding: 1px 8px;
+				margin-right: 0;
+				font-weight: bold;
+				color: white;
+				line-height: 36px;
+			}
+
+			.aiavatar {
+				height: 120px;
+				margin-bottom: 10px;
+			}
+
+			.chatbox {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				justify-content: flex-start;
+				height: 350px;
+				width: 550px;
+				overflow-y: auto;
+				background-color: aliceblue;
+				border-radius: 8px;
+				padding: 15px;
+				scroll-behavior: smooth;
+			}
+
+			.chatbox .ai-msg {
+				align-self: flex-start;
+				padding: 8px 12px;
+				background-color: rgba(59, 188, 239, 0.85);
+
+				max-width: 80%;
+				text-align: left;
+				margin: 0;
+				word-wrap: break-word;
+			}
+
+			.chatbox .user-msg {
+				align-self: flex-end;
+				padding: 8px 12px;
+				background-color: rgba(100, 200, 120, 0.85);
+
+				max-width: 80%;
+				text-align: left;
+				margin: 0;
+				word-wrap: break-word;
+			}
+
+			.typing-indicator {
+				align-self: flex-start;
+				padding: 8px 12px;
+				background-color: rgba(200, 200, 200, 0.7);
+				border-radius: 12px 12px 12px 0px;
+				font-style: italic;
+				color: #555;
+				margin: 0;
+			}
+
+			.chatinput {
+				display: flex;
+				align-items: center;
+			}
+
+			.chatinput button {
+				background-color: rgb(52, 144, 231);
+				margin-left: 5px;
+				border: none;
+				padding: 8px;
+				width: 60px;
+				height: 36px;
+				cursor: pointer;
+				color: white;
+				font-weight: bold;
+				font-size: 14px;
+				transition: background-color 0.2s;
+				border-radius: 15px 0px 15px 0px;
+			}
+
+			.chatinput button:hover {
+				background-color: rgb(30, 110, 190);
+			}
+
+			.chatinput button:disabled {
+				background-color: #aaa;
+				cursor: not-allowed;
+			}
+			.banner {
+				display: flex;
+				flex-direction: column;
+				border-radius: 10px;
+				width: 75%;
+				box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
+				height: 630px;
+				overflow: hidden;
+				background-color: white;
+			}
+
+			.shop-banner {
+				flex: 1;
+				background: linear-gradient(180deg, #d05c14, #d97706, #e9ae50);
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				text-align: center;
+				gap: 20px;
+				width: 100%;
+				height: 100%;
+				padding: 40px 20px;
+				color: white;
+			}
+			.shop-banner h1 {
+				font-size: 50px;
+			}
+			.shop-banner p {
+				font-size: 20px;
+			}
+			.show-products {
+				display: flex;
+				gap: 20px;
+				flex-direction: column;
+				background-color: white;
+				padding: 20px 20px;
+				height: 100%;
+			}
+			.show-products h1 {
+				color: #d05c14;
+			}
+			.products-container {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+				overflow: scroll;
+			}
+			.products {
+				display: flex;
+				flex-direction: column;
+				gap: 5px;
+				padding: 30px 10px;
+				width: 250px;
+				height: 200px;
+				box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
+				border-radius: 5px;
+				border: 0.5px solid #d05c14;
+				color: #555;
+			}
+
+			.order-card {
+				display: flex;
+				flex-direction: column;
+				margin: 150px;
+				box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
+				border: 1px solid #d05c14;
+				border-radius: 10px;
+				background: linear-gradient(145deg, #d97706, #e9ae50, #ebbc70);
+				gap: 10px;
+				padding: 60px 40px;
+			}
+			.order-card h2 {
+				-webkit-text-stroke: 0.3px black;
+				color: white;
+			}
+			.show-my-orders h1 {
+				color: #d05c14;
+			}
+			.orders-container {
+				display: flex;
+				gap: 10px;
+				flex-direction: column;
+				border: 0.5px solid #d05c14;
+				border-radius: 10px;
+				padding: 20px 10px;
+				overflow: scroll;
+			}
+			.show-my-orders {
+				display: flex;
+				gap: 20px;
+				flex-direction: column;
+				background-color: white;
+				padding: 20px 20px;
+				height: 100%;
+			}
+			.orders {
+				display: flex;
+				flex-direction: column;
+				gap: 5px;
+				padding: 20px 10px;
+				width: 100%;
+				border-radius: 5px;
+				color: #555;
+			}
+			.show-product-details {
+				display: flex;
+				gap: 20px;
+				flex-direction: column;
+				background-color: white;
+				padding: 20px 20px;
+				height: 100%;
+				background-color: #e9ae50;
+			}
+			.product-details {
+				border: 1px solid #d05c14;
+				border-radius: 10px;
+				padding: 40px 20px;
+				color: #393838;
+				box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
+				background-color: white;
+				width: 100%;
+				height: 85%;
+				display: flex;
+				flex-direction: column;
+				gap: 20px;
+			}
+			.show-product-details h1 {
+				color: white;
+			}
+			.product-details strong {
+				color: #d05c14;
+			}
+			.order-summary-card {
+				display: flex;
+				flex-direction: column;
+				margin: 150px;
+				box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
+				border: 1px solid #d05c14;
+				border-radius: 10px;
+				background: linear-gradient(
+					145deg,
+					rgba(59, 188, 239, 0.85),
+					rgba(115, 205, 240, 0.85),
+					rgba(208, 242, 255, 0.85)
+				);
+				gap: 10px;
+				padding: 60px 40px;
+			}
+			.order-summary-card h1 {
+				color: white;
+			}
+			.cart-card {
+				display: flex;
+				flex-direction: column;
+				margin: 150px;
+				box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
+				border: 1px solid #d05c14;
+				border-radius: 10px;
+				background: linear-gradient(
+					145deg,
+					rgba(59, 188, 239, 0.85),
+					rgba(115, 205, 240, 0.85),
+					rgba(208, 242, 255, 0.85)
+				);
+				gap: 10px;
+				padding: 60px 40px;
+			}
+			.cart-card h1 {
+				color: white;
+			}
+			.shop-banner2 {
+				flex: 1;
+				background: linear-gradient(130deg, #fafafa, #fafafa8f, #f7f5f53a);
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				text-align: center;
+				gap: 20px;
+				width: 100%;
+				height: 100%;
+				padding: 40px 20px;
+				color: #e9ae50;
+				border: solid #e9ae50;
+			}
+			.show-cancel-card {
+				display: flex;
+				flex-direction: column;
+				margin: 150px;
+				box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.2);
+				border: 1px solid #ffea00;
+				border-radius: 10px;
+				background: linear-gradient(
+					145deg,
+					rgba(255, 43, 5, 0.85),
+					rgba(255, 78, 19, 0.85),
+					rgba(246, 108, 34, 0.85)
+				);
+				gap: 10px;
+				color: white;
+			}
+		</style>
+	</head>
+	<body>
+		<nav>
+			<h1>Chezhian Shop</h1>
+			<a onclick="call_home()"> Home</a>
+		</nav>
+
+		<div class="main">
+			<div class="banner" id="banner"></div>
+			<div class="chatbot">
+				<div>
+					<img
+						class="aiavatar"
+						src="{{ url_for('static', filename='images/aiavatar.png') }}"
+						alt="AI Avatar"
+					/>
+					<h2>Your AI Shopping Assistant</h2>
+				</div>
+
+				<div class="chatbox" id="chatbox">
+					<p class="ai-msg">
+						<strong>AI:</strong> Hi! I'm your AI assistant. Eager to serve you!
+					</p>
+				</div>
+
+				<div class="chatinput">
+					<label>Chat</label>
+					<input
+						type="text"
+						id="chatInput"
+						placeholder="Type your message here..."
+						onkeydown="handleKey(event)"
+					/>
+					<button id="sendBtn" onclick="sendMessage()">Send</button>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			let history = [];
+			const banner = document.getElementById("banner");
+			const product = {
+				pid: 1,
+				pname: "semma",
+				ptype: "man",
+				pdescription: "semma is a good boy",
+				pprice: 2390,
+			};
+			banner.innerHTML = shopBanner();
+
+			function call_home() {
+				banner.innerHTML = shopBanner();
+			}
+
+			function shopBanner() {
+				return `
+				<div class="shop-banner">
+					<h1>Welcome to our shop</h1>
+					<div>
+						<p>Home accessories</p>
+						<p>Sports</p>
+						<p>Fashion</p>
+						<p>Child Products</p>
+					</div>  
+				</div>
+				`;
+			}
+
+			function showProducts(products) {
+				return `
+				<div class="show-products">
+					<h1>Products for you</h1>
+					<div class="products-container">
+						${products
+							.map(
+								(product) => `
+			      <div class="products">
+					<p>${product.pid}</p>
+					<p><strong>Product:</strong> ${product.pname}</p>
+					<p><strong>Category:</strong> ${product.ptype}</p>
+					<p><strong>Description:</strong> ${product.pdescription}</p>
+					<p><strong>Price:</strong> ${product.pprice}</p>
+				</div>
+				`,
+							)
+							.join("")}
+						</div>
+				
+				</div>
+				`;
+			}
+
+			function showProductDetails(product) {
+				return `
+				<div class="show-product-details">
+					<h1>Product Details</h1>		
+			      <div class="product-details">
+					<p><strong>Product:</strong> ${product.pname}</p>
+					<p><strong>Category:</strong> ${product.ptype}</p>
+					<p><strong>Description:</strong> ${product.pdescription}</p>
+					<p><strong>Price:</strong> ${product.pprice}</p>
+				</div>
+				</div>
+				`;
+			}
+
+			function showOrderCard(data) {
+				return `
+				<div class="order-card">
+                        <h1>Order Card</h1>
+						<h2>${data.success ? `Your Order Placed Succesfully` : `Your Order Cancelled`}</h2>
+						<p><strong>Product: </strong>${data.product_name}</p>
+						<p><strong>Category: </strong>${data.product_type}</p>
+						<p><strong>Quantity: </strong>${data.product_quantity}</p>
+						<p><strong>Delivery Address: : </strong>${data.address}</p>
+					</div>
+				`;
+			}
+
+			function showMyOrders(orders) {
+				return `
+				<div class="show-my-orders">
+					<h1>Your Orders</h2>
+					<div class="orders-container">
+						${orders
+							.map(
+								(order) =>
+									`<div class="orders">
+		                <p>${order.oid}</p>
+						<h2><strong>Product:</strong> ${order.pname}</h2>
+						<p><strong>Quantity:</strong> ${order.oquantity}</p>
+						<p><strong>Total cost:</strong> ${order.total_cost}</p>
+						<p><strong>Delivery address:</strong> ${order.caddress}</p>
+						<p><strong>Order Status:</strong> ${order.ostatus}</p>
+						<hr>
+					</div>`,
+							)
+							.join("")}
+					</div>
+				</div>
+				`;
+			}
+
+			function showCartProducts(products) {
+				return `
+				<div class="show-products">
+					<h1>Your Cart</h1>
+					<div class="products-container">
+						${products
+							.map(
+								(product) => `
+			      <div class="products">
+					<p>${product.cartid}</p>
+					<p><strong>Product:</strong> ${product.pname}</p>
+					<p><strong>Category:</strong> ${product.ptype}</p>
+					<p><strong>Description:</strong> ${product.pdescription}</p>
+					<p><strong>Price:</strong> ${product.pprice}</p>
+				</div>
+				`,
+							)
+							.join("")}
+						</div>
+				
+				</div>
+				`;
+			}
+
+			function showOrderSummary(data) {
+				return `
+				<div class="order-summary-card">
+                        <h1>Your Order Summary</h1>
+						<p><strong>Product: </strong>${data.product}</p>
+						<p><strong>Quantity: </strong>${data.quantity}</p>
+						<p><strong>Total: </strong>${data.total_price}</p>
+						<p><strong>Delivery Address: : </strong>${data.delivery}</p>
+						<h3>Confirm Order</h3>
+					</div>
+				`;
+			}
+
+			function showCartCard(data) {
+				return `
+				 <div class="cart-card">
+					<h1>Cart Card</h1>
+					<h2>${data.success ? "Cart added successfully" : "Problem Occured"}</h2>
+					</div>
+				`;
+			}
+
+			function shopBanner2() {
+				return `
+				    <div class="shop-banner2">
+					<h1>Chezhian Shop,Your's friendly shop</h1>
+					<h2>Get help from our AI assistant for your Shop</h2>
+					</div>
+					`;
+			}
+
+			function showCancelCard(data) {
+				return `<div class="show-cancel-card">
+					<h1>Cancel Card</h1>${
+						data.success ?
+							`<div>
+						<p>${data.message}</p>
+						<p>Order: ${data.orderid}</p>
+						<p>Product: ${data.pname}</p>
+						<p>Quantity: ${data.oquantity}</p>
+						<p>Totalcost: ${data.total_cost}</p>
+						<p>Delivery Address: ${data.caddress}</p>
+						</div>`
+						:	`<div>
+								 <p>Order not found</p>
+								</div>
+						`
+					}
+					</div>
+				`;
+			}
+
+			function handleKey(event) {
+				if (event.key === "Enter") {
+					sendMessage();
+				}
+			}
+async function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const chatbox = document.getElementById("chatbox");
+    const sendBtn = document.getElementById("sendBtn");
+
+    const userText = input.value.trim();
+    if (!userText) return;
+
+    input.value = "";
+
+   
+    const userMsg = document.createElement("p");
+    userMsg.className = "user-msg";
+    userMsg.innerHTML = `<strong>You:</strong> ${userText}`;
+    chatbox.appendChild(userMsg);
+    const typingMsg = document.createElement("p");
+    typingMsg.className = "typing-indicator";
+    typingMsg.id = "typing";
+    typingMsg.textContent = "AI is typing...";
+    chatbox.appendChild(typingMsg);
+
+    chatbox.scrollTop = chatbox.scrollHeight;
+    sendBtn.disabled = true;
+
+    try {
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: userText, history: history }),
+        });
+
+        document.getElementById("typing")?.remove();
+
+        const data = await response.json();
+
+        const llmText = data.response;   
+        const signal  = data.signal;     
+        const context = data.context;    
+
+        console.log("Response:", llmText);
+        console.log("Signal:", signal);
+        console.log("Context:", context);
+        const aiMsg = document.createElement("p");
+        aiMsg.className = "ai-msg";
+        chatbox.appendChild(aiMsg);
+        if (signal) {
+            const { type, data: data } = signal;
+                console.log("Type:",type,"Data:",data);
+            if (["get_all_products", "get_product_by_name", "get_product_by_type"].includes(type)) {
+                aiMsg.innerHTML = "Here are your Products";
+                banner.innerHTML = showProducts(data);
+
+            } else if (type === "get_last_orders") {
+                aiMsg.innerHTML = llmText;
+
+            } else if (type === "place_order") {
+                if (data.success) {
+                    aiMsg.innerHTML = llmText;
+                    banner.innerHTML = showOrderCard(data);
+                }
+
+            } else if (type === "get_orders") {
+                aiMsg.innerHTML = "Here are your previous orders";
+                banner.innerHTML = showMyOrders(data);
+
+            } else if (type === "get_product_by_id") {
+                aiMsg.innerHTML = "Here are the product details";
+                banner.innerHTML = showProductDetails(data);
+
+            } else if (type === "get_cart_products") {
+                aiMsg.innerHTML = "Here are your cart products";
+                banner.innerHTML = showCartProducts(data);
+
+            } else if (type === "order_summary") {
+                aiMsg.innerHTML = "Your Order Summary";
+                banner.innerHTML = showOrderSummary(data);
+
+            } else if (type === "add_product_to_cart") {
+                aiMsg.innerHTML = "Here is your result";
+                banner.innerHTML = showCartCard(data);
+
+            } else if (type === "cancel_order") {
+                aiMsg.innerHTML = "Here is your result";
+                banner.innerHTML = showCancelCard(data);
+            }
+
+        } else {
+            aiMsg.innerHTML = `<strong>AI:</strong> ${llmText}`;
+        }
+
+        history.push({ role: "user", content: userText });
+        history.push({ role: "assistant", content: llmText });
+
+    } catch (error) {
+        console.error(error);
+        document.getElementById("typing")?.remove();
+
+        const errMsg = document.createElement("p");
+        errMsg.className = "ai-msg";
+        errMsg.innerHTML = `<strong>AI:</strong> Sorry, something went wrong. Please try again.`;
+        chatbox.appendChild(errMsg);
+    }
+
+    sendBtn.disabled = false;
+    input.focus();
+}
+		</script>
+	</body>
+</html>
